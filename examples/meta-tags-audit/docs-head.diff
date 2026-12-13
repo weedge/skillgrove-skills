@@ -1,0 +1,21 @@
+diff --git a/site/docs/index.html b/site/docs/index.html
+index 8140ce3..3388fd0 100644
+--- a/site/docs/index.html
++++ b/site/docs/index.html
+@@ -9,6 +9,16 @@
+       content="Install tidy-env, encrypt your first .env file and share it with your team in five minutes."
+     />
+     <link rel="icon" href="../logo.svg" />
++    <link rel="canonical" href="https://tidy-env.example.com/docs/" />
++    <meta property="og:title" content="Getting started — tidy-env docs" />
++    <meta property="og:description" content="Install tidy-env, encrypt your first .env file and share it with your team in five minutes." />
++    <meta property="og:type" content="website" />
++    <meta property="og:url" content="https://tidy-env.example.com/docs/" />
++    <meta property="og:image" content="https://tidy-env.example.com/og-image.png" />
++    <meta property="og:image:width" content="1440" />
++    <meta property="og:image:height" content="900" />
++    <meta property="og:image:alt" content="tidy-env homepage: Keep .env files in sync across your team" />
++    <meta name="twitter:card" content="summary_large_image" />
+   </head>
+   <body>
+     <main>

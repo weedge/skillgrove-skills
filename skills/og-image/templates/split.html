@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!--
+      og-image template "split": text on the left, a real product screenshot on the right,
+      bleeding off the edge. Use it only when the project has a real screenshot.
+      Rendered at 1200x630. Replace every {{…}} placeholder. Local fonts and files only.
+    -->
+    <style>
+      :root {
+        --bg: #f8fafc; /* background */
+        --fg: #0f172a; /* title */
+        --muted: #475569; /* description and domain */
+        --accent: #4f46e5; /* brand colour */
+        --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        background: linear-gradient(135deg, var(--bg) 55%, color-mix(in srgb, var(--accent) 18%, var(--bg)));
+        color: var(--fg);
+        font-family: var(--font);
+      }
+      .frame {
+        position: relative;
+        box-sizing: border-box;
+        width: 1200px;
+        height: 630px;
+        padding: 64px 0 60px 72px;
+      }
+      .text {
+        width: 520px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 28px;
+        font-weight: 700;
+      }
+      .brand img {
+        height: 44px;
+        width: auto;
+      }
+      .title {
+        margin-top: auto;
+        font-size: 60px;
+        line-height: 1.08;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .desc {
+        margin-top: 18px;
+        font-size: 27px;
+        line-height: 1.38;
+        color: var(--muted);
+      }
+      .foot {
+        margin-top: 30px;
+        font-size: 23px;
+        font-weight: 600;
+        color: var(--accent);
+      }
+      .shot {
+        position: absolute;
+        left: 640px;
+        top: 86px;
+        width: 760px;
+        border-radius: 16px;
+        box-shadow:
+          0 30px 70px rgb(15 23 42 / 0.28),
+          0 0 0 1px rgb(15 23 42 / 0.08);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <div class="text">
+        <div class="brand"><img src="{{LOGO_PATH}}" alt="" /><span>{{BRAND_NAME}}</span></div>
+        <div class="title" data-max-lines="4" data-min-size="40">{{TITLE}}</div>
+        <div class="desc" data-max-lines="3" data-min-size="20">{{DESCRIPTION}}</div>
+        <div class="foot">{{DOMAIN}}</div>
+      </div>
+      <img class="shot" src="{{SCREENSHOT_PATH}}" alt="" />
+    </div>
+    <script>
+      for (const el of document.querySelectorAll('[data-max-lines]')) {
+        // Never break a hyphenated name ("tidy-env") across lines.
+        el.textContent = el.textContent.replace(/(\w)-(?=\w)/g, '$1\u2011');
+        const lines = Number(el.dataset.maxLines);
+        const min = Number(el.dataset.minSize);
+        let size = parseFloat(getComputedStyle(el).fontSize);
+        const tooTall = () => el.scrollHeight > Math.ceil(parseFloat(getComputedStyle(el).lineHeight) * lines) + 2;
+        while (tooTall() && size > min) el.style.fontSize = `${(size -= 2)}px`;
+        if (tooTall()) el.style.outline = '6px solid red';
+      }
+      for (const img of document.querySelectorAll('.brand img')) {
+        if (img.getAttribute('src').includes('{{')) img.remove();
+        else img.onerror = () => img.remove();
+      }
+    </script>
+  </body>
+</html>

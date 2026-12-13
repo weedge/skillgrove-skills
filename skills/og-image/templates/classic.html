@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!--
+      og-image template "classic": logo and name top left, large title, description,
+      domain at the bottom. Rendered at 1200x630 by scripts/render-html.sh.
+      Replace every {{…}} placeholder and set the colours below. Only local fonts and
+      files: the image is rendered offline.
+    -->
+    <style>
+      :root {
+        --bg: #0f172a; /* background */
+        --fg: #f8fafc; /* title */
+        --muted: #a5b4c8; /* description and domain */
+        --accent: #22c55e; /* brand colour: glow and bar */
+        --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        background: var(--bg);
+        color: var(--fg);
+        font-family: var(--font);
+      }
+      .frame {
+        position: relative;
+        box-sizing: border-box;
+        width: 1200px;
+        height: 630px;
+        padding: 68px 80px 64px;
+        display: flex;
+        flex-direction: column;
+      }
+      .glow {
+        position: absolute;
+        right: -180px;
+        top: -200px;
+        width: 620px;
+        height: 620px;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 42%, transparent), transparent);
+      }
+      .brand {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 32px;
+        font-weight: 700;
+      }
+      .brand img {
+        height: 52px;
+        width: auto;
+      }
+      .title {
+        position: relative;
+        margin-top: auto;
+        max-width: 1000px;
+        font-size: 76px;
+        line-height: 1.08;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .desc {
+        position: relative;
+        margin-top: 22px;
+        max-width: 960px;
+        font-size: 32px;
+        line-height: 1.35;
+        color: var(--muted);
+      }
+      .foot {
+        position: relative;
+        margin-top: 38px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 26px;
+        color: var(--muted);
+      }
+      .foot::before {
+        content: '';
+        width: 44px;
+        height: 6px;
+        border-radius: 3px;
+        background: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <div class="glow"></div>
+      <div class="brand"><img src="{{LOGO_PATH}}" alt="" /><span>{{BRAND_NAME}}</span></div>
+      <div class="title" data-max-lines="3" data-min-size="48">{{TITLE}}</div>
+      <div class="desc" data-max-lines="2" data-min-size="24">{{DESCRIPTION}}</div>
+      <div class="foot">{{DOMAIN}}</div>
+    </div>
+    <script>
+      // Shrink any text with data-max-lines until it fits; mark it if it still doesn't.
+      for (const el of document.querySelectorAll('[data-max-lines]')) {
+        // Never break a hyphenated name ("tidy-env") across lines.
+        el.textContent = el.textContent.replace(/(\w)-(?=\w)/g, '$1\u2011');
+        const lines = Number(el.dataset.maxLines);
+        const min = Number(el.dataset.minSize);
+        let size = parseFloat(getComputedStyle(el).fontSize);
+        const tooTall = () => el.scrollHeight > Math.ceil(parseFloat(getComputedStyle(el).lineHeight) * lines) + 2;
+        while (tooTall() && size > min) el.style.fontSize = `${(size -= 2)}px`;
+        if (tooTall()) el.style.outline = '6px solid red'; // shorten the text
+      }
+      // Hide the logo slot if no logo was set or it failed to load.
+      for (const img of document.querySelectorAll('img')) {
+        if (img.getAttribute('src').includes('{{')) img.remove();
+        else img.onerror = () => img.remove();
+      }
+    </script>
+  </body>
+</html>

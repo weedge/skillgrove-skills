@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!--
+      og-image template "centered": everything centred on a soft brand-tinted background.
+      Good for a home page or a short slogan. Rendered at 1200x630.
+      Replace every {{…}} placeholder and set the colours below. Local fonts and files only.
+    -->
+    <style>
+      :root {
+        --bg: #ffffff; /* background */
+        --fg: #111827; /* title */
+        --muted: #4b5563; /* description and domain */
+        --accent: #4f46e5; /* brand colour */
+        --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        background:
+          radial-gradient(900px 420px at 50% 115%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+          radial-gradient(700px 360px at 50% -20%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
+          var(--bg);
+        color: var(--fg);
+        font-family: var(--font);
+      }
+      .frame {
+        box-sizing: border-box;
+        width: 1200px;
+        height: 630px;
+        padding: 64px 110px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .logo {
+        height: 76px;
+        width: auto;
+        margin-bottom: 34px;
+      }
+      .title {
+        max-width: 980px;
+        font-size: 80px;
+        line-height: 1.06;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+      }
+      .desc {
+        margin-top: 24px;
+        max-width: 900px;
+        font-size: 32px;
+        line-height: 1.35;
+        color: var(--muted);
+      }
+      .foot {
+        margin-top: 40px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--accent) 12%, transparent);
+        color: var(--accent);
+        font-size: 24px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <img class="logo" src="{{LOGO_PATH}}" alt="" />
+      <div class="title" data-max-lines="2" data-min-size="52">{{TITLE}}</div>
+      <div class="desc" data-max-lines="2" data-min-size="24">{{DESCRIPTION}}</div>
+      <div class="foot">{{DOMAIN}}</div>
+    </div>
+    <script>
+      for (const el of document.querySelectorAll('[data-max-lines]')) {
+        // Never break a hyphenated name ("tidy-env") across lines.
+        el.textContent = el.textContent.replace(/(\w)-(?=\w)/g, '$1\u2011');
+        const lines = Number(el.dataset.maxLines);
+        const min = Number(el.dataset.minSize);
+        let size = parseFloat(getComputedStyle(el).fontSize);
+        const tooTall = () => el.scrollHeight > Math.ceil(parseFloat(getComputedStyle(el).lineHeight) * lines) + 2;
+        while (tooTall() && size > min) el.style.fontSize = `${(size -= 2)}px`;
+        if (tooTall()) el.style.outline = '6px solid red';
+      }
+      for (const img of document.querySelectorAll('img')) {
+        if (img.getAttribute('src').includes('{{')) img.remove();
+        else img.onerror = () => img.remove();
+      }
+    </script>
+  </body>
+</html>
